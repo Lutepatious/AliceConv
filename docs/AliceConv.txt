@@ -351,22 +351,21 @@ wsetargv.objをリンクしてあるのでワイルドカードが使えます�
 
 -0	Little Vampire PC-8801版, PC-9801版 (Alice-NET版を除く)
 -0m	Little Vampire MSX2版
--1g 学園戦記 MSX2版
--1  RanceからD.P.S -SG-(set2, set3含む)まで。 Little Vampire Alice-NET版
+-1g	学園戦記 MSX2版
+-1	RanceからD.P.S -SG-(set2, set3含む)まで。 Little Vampire Alice-NET版
 -2	RanceIIIからあゆみちゃん物語まで
 	(但しD.P.S -SG- set2, set3, DALK, DALKヒントディスク, ぷろ すちゅーでんとGのSystem3版, あゆみちゃん物語のPC-9801 256色版とSystem3版を除く、
 	DALKヒントディスクに含まれるDr.STOPのアップデートは含む)
--2d DALK, DALKヒントディスクのみ(DALKヒントディスクに含まれるDr.STOPのアップデートは除く)
--2r RanceIV, RanceIVヒントディスクのみ
+-2d	DALK, DALKヒントディスクのみ(DALKヒントディスクに含まれるDr.STOPのアップデートは除く)
+-2r	RanceIV, RanceIVヒントディスクのみ
 -3	AmbivalenZから人魚 -蘿子-まで(但し闘神都市II, ALICEの館3に含まれるにせなぐりまくりたわあ、学園KINGを除く、
 	ぷろ すちゅーでんとGのSystem3版, あゆみちゃん物語のPC-9801 256色版とSystem3版を含む)
--3t 闘神都市II, ALICEの館3に含まれるにせなぐりまくりたわあ, 学園KINGのみ
+-3t	闘神都市II, ALICEの館3に含まれるにせなぐりまくりたわあ, 学園KINGのみ
 
 現在
 
 X68000版あゆみちゃん物語ヒントディスク
 FM TOWNS版Rance IIヒントディスク
-FM TOWNS版闘神都市IIグラフィックディスク
 PC-88VA版Rance IIヒントディスク
 
 が未入手&動作未確認です。皆様のご協力をお願いします。

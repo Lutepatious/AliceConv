@@ -45,9 +45,6 @@
     <ClCompile Include="pngset.c">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="pngtest.c">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="pngtrans.c">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
