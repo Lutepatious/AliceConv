@@ -127,7 +127,8 @@ public:
 	{
 		this->MML = s;
 	}
-	void decode(std::vector<size_t>& block_len_master)
+
+	void decode(std::vector<size_t>& block_len_master, std::vector<bool>& block_sync)
 	{
 		unsigned Octave = 5; // 1 - 9
 		unsigned GS = 8; // 1 - 8
@@ -365,26 +366,19 @@ public:
 			case ' ':
 				break;
 			case '|': // block separator, align block here.
-				size_t block_len;
-				if (block_len_master[block] == 480 && this->block_len[block] == 384) {
+				if (!block_sync[block]) {
 					std::wcout << L"Fix for Intruder applied." << std::endl;
-					this->time_total = block_len_total + 384;
-					block++;
-				}
-				else if (block_len_master[block] == 480 && this->block_len[block] == 360) {
-					std::wcout << L"Fix for Intruder applied." << std::endl;
-					this->time_total = block_len_total + 384;
-					block++;
-				}
-				else if (block_len_master[block] == 576 && this->block_len[block] == 384) {
-					std::wcout << L"Fix for Intruder applied." << std::endl;
-					this->time_total = block_len_total + 384;
-					block++;
+					// Ch.6の1音符欠損 (360 -> 384 ticks) を補正
+					if (this->block_len[block] == 360) {
+						this->time_total += 24;
+					}
+					// Ch.1・Ch.2の480 ticksはカットせず累積進行させ、同期基準点のみ進める
+					block_len_total += block_len_master[block++];
 				}
 				else {
 					this->time_total = block_len_total + block_len_master[block++];
+					block_len_total = this->time_total;
 				}
-				block_len_total = this->time_total;
 				break;
 			case '*':
 				this->time_total = block_len_total + block_len_master[block++] + INIT_LEN;
@@ -451,6 +445,7 @@ public:
 	class MML_decoded_CH CH[CHs];
 	size_t max_blocks = 0;
 	std::vector<size_t> master_block_len;
+	std::vector<bool> block_sync;
 
 	void init(std::string(&s)[CHs])
 	{
@@ -461,7 +456,7 @@ public:
 	void decode(void)
 	{
 		for (size_t i = 0; i < CHs; i++) {
-			this->CH[i].decode(master_block_len);
+			this->CH[i].decode(master_block_len, block_sync);
 		}
 	}
 	void correct_block_len()
@@ -478,11 +473,27 @@ public:
 			}
 		}
 		this->master_block_len.resize(this->max_blocks, 0);
+		this->block_sync.resize(this->max_blocks, true);
+
 		for (size_t i = 0; i < this->max_blocks; i++) {
 			for (size_t j = 0; j < CHs; j++) {
 				if (this->master_block_len[i] < this->CH[j].block_len[i]) {
 					this->master_block_len[i] = this->CH[j].block_len[i];
 				}
+			}
+		}
+
+		// Intruder ソース4等の「3ブロック連続で合計1344 ticks (480+480+384 vs 384+384+576)」パターンを検出
+		for (size_t i = 0; i + 2 < this->max_blocks; i++) {
+			if (this->master_block_len[i] == 480 &&
+				this->master_block_len[i + 1] == 480 &&
+				this->master_block_len[i + 2] == 576) {
+				this->block_sync[i] = false;
+				this->block_sync[i + 1] = false;
+				this->master_block_len[i] = 384;
+				this->master_block_len[i + 1] = 384;
+				this->master_block_len[i + 2] = 576;
+				i += 2;
 			}
 		}
 	}

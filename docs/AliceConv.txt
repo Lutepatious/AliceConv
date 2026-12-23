@@ -225,7 +225,7 @@ MAKO1フォーマットとは実際にはPC-88VAのBIOS用の音楽データ列�
 その為、演奏用のコマンドもほぼ同じ。
 
 該当するソフトは
-PC-88VA版(X68000と同梱の物含む)の全て(RanceIIは所持していないため未確認)
+PC-88VA版(X68000と同梱の物含む)の全て(RanceII ヒントディスクは所持していないため未確認)
 FM TOWNS版のRanceからD.P.S -SG-シリーズまで(RanceIIIはMAKO2)
 PC-9801版のRanceII, 闘神都市 (後期版はMAKO2なので対象外), D.P.S -SG-, ALICE-NET版の婦警さんVX
 PC-8801版のRanceII
